@@ -1,0 +1,91 @@
+/* One stylesheet for players and admin. Idea: an exam paper on a desk, marked in red pen. */
+:root{--desk:#dfe6e2;--paper:#fff;--ink:#1d2b53;--soft:#596380;--line:#c9d0e0;--pen:#c4302b;--tick:#1d7a46;--mark:#fff3b0;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.6 'Kantumruy Pro',system-ui,sans-serif}
+body:lang(km){line-height:1.85}
+a{color:var(--ink)}
+h1{font-size:1.9rem;line-height:1.3;margin:0 0 .75rem}
+h2{font-size:1.1rem;margin:2rem 0 .6rem}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.btn{display:inline-block;background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:3px;padding:.55rem 1.1rem;font-weight:700;text-decoration:none}
+.btn.ghost{background:none;color:var(--ink)}
+.btn.danger{background:none;color:var(--pen);border-color:var(--pen)}
+.link{background:none;border:0;padding:0;text-decoration:underline;color:var(--soft)}
+.red{color:var(--pen)}
+.soft,.muted,small{color:var(--soft)}
+small{display:block;font-size:.85rem}
+/* player */
+.paper{max-width:44rem;margin:2rem auto;background:var(--paper);padding:0 2.5rem 2.5rem;box-shadow:6px 6px 0 #b9c5bf}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;border-bottom:3px double var(--ink);padding:1.25rem 0 .75rem;margin-bottom:2rem}
+.brand{font-weight:700;text-decoration:none}
+.lang a{padding:.2rem .5rem;text-decoration:none}
+.lang a[aria-current]{background:var(--mark);font-weight:700}
+.wide{width:100%;text-align:left}
+.wide small{color:#d8ddee;font-weight:400}
+.list{display:grid;grid-template-columns:1fr 1fr;column-gap:2rem;margin-top:1rem}
+details{grid-column:1/-1}
+.row-btn,.row{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.list .row,.sub .row{width:100%;padding:.85rem .25rem;background:none;border:0;border-bottom:1px solid var(--line);text-align:left}
+.list .row:hover,.sub .row:hover{background:var(--mark)}
+summary.row{cursor:pointer}
+summary span:first-child{margin-right:auto}
+summary.row::after{content:'+';font-size:1.3rem}
+details[open]>summary::after{content:'−'}
+.sub{padding-left:1.25rem}
+.status{display:flex;justify-content:space-between;align-items:center;color:var(--soft)}
+.clock{font-size:1.5rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;border:2px solid;border-radius:50%;padding:.4rem .8rem;margin:0}
+.bar{height:4px;background:var(--line);margin-top:.75rem}
+.bar i{display:block;height:100%;background:var(--ink);transition:width 1s linear}
+.low .clock{color:var(--pen)}.low .bar i{background:var(--pen)}
+h1.q{font-size:1.4rem;margin:1.75rem 0 1rem}
+ul{padding:0;list-style:none}
+.answer{display:flex;gap:1rem;align-items:center;width:100%;margin:0;padding:.85rem .25rem;background:none;border:0;border-bottom:1px solid var(--line);text-align:left}
+button.answer:hover{background:var(--mark)}
+.answer b{display:grid;place-items:center;flex:none;width:2.1rem;height:2.1rem;border:2px solid var(--ink);border-radius:50%}
+.answer span{flex:1}
+.answer.good b{background:var(--tick);border-color:var(--tick);color:#fff}
+.answer.bad b{border-color:var(--pen);color:var(--pen)}
+.answer.good small{color:var(--tick)}.answer.bad small{color:var(--pen)}
+.verdict{font-size:2rem;font-weight:700;margin:.5rem 0}
+.good-text,.good{color:var(--tick)}.bad-text{color:var(--pen)}
+.actions{display:flex;flex-wrap:wrap;gap:1.25rem;align-items:center;margin-top:2rem}
+.review li{border-bottom:1px solid var(--line);padding:1rem 0}.review p{margin:0}
+.error,.flash{background:#fdecea;color:var(--pen);border-left:4px solid var(--pen);padding:.7rem 1rem}
+.flash.ok{background:#e8f5ec;color:var(--tick);border-color:var(--tick)}
+/* admin */
+.admin{display:grid;grid-template-columns:13rem minmax(0,1fr);min-height:100vh}
+.side{background:var(--ink);padding:1.5rem 1rem;display:flex;flex-direction:column;gap:.25rem}
+.side a,.side button,.side strong{color:#fff;text-decoration:none;padding:.45rem .6rem;text-align:left}
+.side a[aria-current]{background:#fff;color:var(--ink);font-weight:700}
+.side .link{color:#c9d0e0;text-decoration:underline}
+.page{margin:1.5rem;background:var(--paper);padding:1.75rem;align-self:start}
+.plain{max-width:26rem;margin:4rem auto;background:var(--paper);padding:2rem;box-shadow:6px 6px 0 #b9c5bf}
+.page input:not([type=checkbox]):not([type=radio]),.page select,.page textarea,.plain input:not([type=checkbox]){background:#fff;border:1px solid #9aa4bd;border-radius:3px;padding:.5rem .65rem;max-width:100%}
+.plain input:not([type=checkbox]),.plain .btn,textarea{width:100%}
+.short{width:7rem}
+input[type=checkbox],input[type=radio]{accent-color:var(--ink)}
+.between,.row{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}
+.between{justify-content:space-between}
+.row>input:not([type=radio]):not([type=checkbox]){flex:1}
+.stack>*+*{margin-top:1rem}
+.narrow{max-width:42rem}
+.gap{margin-top:1.25rem}
+.block{display:block}
+.err{color:var(--pen);font-size:.9rem;margin:.25rem 0 0}
+.item{border:1px solid var(--line);padding:.75rem 1rem}
+.scroll{overflow-x:auto;margin-top:.75rem}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.92rem}
+th,td{padding:.65rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{border-bottom:2px solid var(--ink)}
+tbody tr:hover{background:#fffbe0}
+.pages{display:flex;justify-content:space-between;margin-top:1.25rem}
+@media(max-width:42rem){.paper{margin:0;padding:0 1.1rem 2rem;box-shadow:none;min-height:100vh}.list{grid-template-columns:1fr}.admin{display:block}.side{flex-direction:row;flex-wrap:wrap;align-items:center}.page{margin:0;padding:1rem}h1{font-size:1.5rem}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+fieldset{border:0;border-top:2px solid var(--ink);padding:1rem 0 0;margin-inline:0;min-width:0}
+legend{font-weight:700;padding:0 .5rem 0 0}
+.page .narrow select,.page .narrow textarea,.page .narrow input:not([type=checkbox]):not([type=radio]):not(.short){width:100%}
+.page .narrow .row input:not([type=radio]):not([type=checkbox]){width:auto;flex:1}
+.item a { text-decoration: none; }
+.item a:hover { text-decoration: underline; }
